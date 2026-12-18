@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+
+<head>
+  <title>Assignment Submission Portal</title>
+  <link rel="stylesheet" href="/templates/style.css">
+
+</head>
+
+<body>
+  <h1>Assignment Submission Portal</h1>
+  {% if errors %}<ul style="color:red">{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+  <form method="post" action="/submit">
+    <input name="student_name" placeholder="Student name">
+    <input name="registration_number" placeholder="Registration number">
+    <input name="assignment_title" placeholder="Assignment title">
+    <input name="submission_url" placeholder="Submission URL">
+    <button type="submit">Submit</button>
+  </form>
+  <h2>Saved Submissions</h2>
+  <table border="1">
+    <tr>
+      <th>Name</th>
+      <th>Reg No</th>
+      <th>Title</th>
+      <th>URL</th>
+    </tr>
+    {% for s in submissions %}
+    <tr>
+      <td>{{ s.student_name }}</td>
+      <td>{{ s.registration_number }}</td>
+      <td>{{ s.assignment_title }}</td>
+      <td>{{ s.submission_url }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+</body>
+
+</html>

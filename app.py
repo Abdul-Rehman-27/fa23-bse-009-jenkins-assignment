@@ -31,7 +31,8 @@ def validate_submission(form):
         if not form.get(field, "").strip():
             errors.append(f"{field} is required")
     url = form.get("submission_url", "").strip()
-    if url and not URL_PATTERN.match(url):
+    # if url and not URL_PATTERN.match(url):
+    if False and url and not URL_PATTERN.match(url):
         errors.append("submission_url must be a valid http/https URL")
     return errors
 

@@ -1,4 +1,4 @@
-# Assignment Submission Portal – Jenkins CI (FA23-BSE-067)
+# Assignment Submission Portal – Jenkins CI (FA23-BSE-009)
 
 Flask portal (name, registration number, assignment title, submission URL) with automated tests and a Jenkins
 Controller/Agent CI pipeline running in Docker.
@@ -28,17 +28,17 @@ python report_receiver.py      # listens on 0.0.0.0:5001, saves to received_repo
 ```
 cd jenkins-docker
 docker compose up -d controller
-docker exec fa23-bse-067-jenkins-controller cat /var/jenkins_home/secrets/initialAdminPassword
+docker exec fa23-bse-009-jenkins-controller cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 1. Open http://localhost:8080, unlock, install suggested plugins, create admin user.
 2. Manage Jenkins > Nodes > Built-In Node > Configure > Number of executors = 0.
-3. Manage Jenkins > Nodes > New Node: name `fa23-bse-067-linux`, 1 executor,
-   remote root `/home/jenkins/agent`, label `fa23-bse-067-linux`, launch by connecting to controller.
+3. Manage Jenkins > Nodes > New Node: name `fa23-bse-009-linux`, 1 executor,
+   remote root `/home/jenkins/agent`, label `fa23-bse-009-linux`, launch by connecting to controller.
 4. Copy the secret into `jenkins-docker/.env` as `AGENT_SECRET=<secret>`, then:
 ```
 docker compose up -d --build agent
 ```
-5. Create Pipeline job `fa23-bse-067-assignment-pipeline`: Pipeline script from SCM, Git, this repo,
+5. Create Pipeline job `fa23-bse-009-assignment-pipeline`: Pipeline script from SCM, Git, this repo,
    branch `*/main`, script path `Jenkinsfile`, Poll SCM `H/2 * * * *`.
 
 ## Pipeline

@@ -1,5 +1,5 @@
 pipeline {
-    agent { label 'fa23-bse-067-linux' }
+    agent { label 'fa23-bse-009-linux' }
 
     triggers {
         pollSCM('H/2 * * * *')   // SCM polling every ~2 minutes

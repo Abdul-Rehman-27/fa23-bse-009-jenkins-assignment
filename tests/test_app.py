@@ -12,7 +12,7 @@ def client(tmp_path, monkeypatch):
 
 VALID = {
     "student_name": "Muhammad Abdul Rehman",
-    "registration_number": "FA23-BSE-067",
+    "registration_number": "FA23-BSE-009",
     "assignment_title": "Jenkins Assignment 3",
     "submission_url": "https://github.com/example/repo",
 }
@@ -23,7 +23,7 @@ def test_valid_submission_is_saved(client):
     assert resp.status_code == 302
     saved = json.loads(client.get("/submissions").data)
     assert len(saved) == 1
-    assert saved[0]["registration_number"] == "FA23-BSE-067"
+    assert saved[0]["registration_number"] == "FA23-BSE-009"
 
 
 def test_missing_registration_number_is_rejected(client):

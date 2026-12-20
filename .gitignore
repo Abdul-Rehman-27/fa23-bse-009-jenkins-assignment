@@ -4,3 +4,5 @@ __pycache__/
 reports/
 submissions.json
 received_reports/
+
+jenkins-docker/.env

@@ -45,3 +45,5 @@ docker compose up -d --build agent
 Checkout, Environment Check, Install Dependencies, Test, Generate Report, Archive Artifacts, Send Report.
 A failed test marks the build FAILED, but the report is still generated, archived and sent to
 `http://host.docker.internal:5001/report`.
+
+Testing SCM polling
